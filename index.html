@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fc">
+  <title>Cloud Atlas · VPC study map</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#course"><span class="brand-mark" aria-hidden="true">✦</span> Cloud Atlas</a>
+    <span class="exam">AWS Solutions Architect Associate <b>SAA-C03</b></span>
+    <button id="progress" class="progress" type="button" aria-expanded="false"></button>
+    <div id="progress-detail" class="progress-detail" hidden></div>
+  </header>
+  <nav class="module-nav" aria-label="Exam modules">
+    <a href="#course" data-course-link>Course map</a>
+    <a href="#vpc">VPC Networking</a>
+    <a href="#serverless">Serverless</a>
+    <a href="#practice">Practice</a>
+    <a href="#labs">Labs</a>
+    <a href="#syllabus">Exam syllabus</a>
+  </nav>
+  <div class="workspace" id="workspace">
+    <main class="main">
+      <div class="page-heading">
+        <div><div class="eyebrow" id="module-category"></div><h1 id="module-title"></h1><p id="module-intro"></p></div>
+        <div class="map-actions">
+          <button id="browse-topics" class="secondary" type="button" aria-haspopup="dialog" aria-controls="topic-browser">Browse topics</button>
+          <button id="overview" class="secondary" type="button">Map overview</button>
+        </div>
+      </div>
+      <div class="study-layout">
+        <section class="map-panel" id="study-map" aria-labelledby="map-title">
+          <div class="map-header">
+            <div><strong id="map-title" tabindex="-1">Network overview</strong><span id="map-count"></span></div>
+            <button id="open-notes" class="primary" type="button" aria-controls="study-notes">Exam notes <span aria-hidden="true">↓</span></button>
+          </div>
+          <div class="map-view-switch" role="group" aria-label="VPC map view" hidden>
+            <button type="button" data-map-view="trace" aria-pressed="true">Traffic path</button>
+            <button type="button" data-map-view="topics" aria-pressed="false">Topic map</button>
+          </div>
+          <div id="vpc-trace" hidden></div>
+          <div id="viewport" class="viewport"><div id="camera" class="camera"></div></div>
+          <div class="map-footer"><span>Selected topic <strong id="map-selection" aria-live="polite"></strong></span><div class="zoom" aria-label="Map zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Fit map">100%</button><button id="zoom-in" aria-label="Zoom in">+</button></div></div>
+        </section>
+        <nav id="lesson-nav" class="lesson-nav" aria-label="Previous and next lessons"></nav>
+        <section class="lesson-panel" id="study-notes" aria-label="Selected topic notes">
+          <div class="lesson-top">
+            <div id="lesson-header" class="lesson-header"></div>
+            <button id="back-to-map" class="secondary" type="button" aria-controls="study-map">Back to map <span aria-hidden="true">↑</span></button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Study activity">
+            <button id="tab-learn" role="tab" aria-controls="lesson" aria-selected="true" data-tab="learn">Exam notes</button>
+            <button id="tab-scenario" role="tab" aria-controls="lesson" aria-selected="false" data-tab="scenario" tabindex="-1">Scenario</button>
+            <button id="tab-flash" role="tab" aria-controls="lesson" aria-selected="false" data-tab="flash" tabindex="-1">Flash quiz</button>
+          </div>
+          <div id="lesson" class="lesson" role="tabpanel" aria-labelledby="tab-learn" tabindex="0"></div>
+        </section>
+      </div>
+      <section class="lab" aria-labelledby="lab-title">
+        <div class="lab-heading"><div><div class="eyebrow">WORKED ARCHITECTURE</div><h2 id="lab-title">How an online store uses a VPC</h2></div><div class="lab-modes" aria-label="Traffic path"></div></div>
+        <div id="lab-diagram"></div><p id="lab-caption" aria-live="polite"></p>
+      </section>
+    </main>
+    <dialog id="topic-browser" aria-labelledby="topic-browser-title">
+      <div class="topic-browser-heading">
+        <h2 id="topic-browser-title">Browse topics</h2>
+        <form method="dialog"><button class="secondary" type="submit" aria-label="Close topics">✕</button></form>
+      </div>
+      <label class="chapter-picker"><span>Study chapter</span><select id="chapter" aria-label="Study chapter"></select></label>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search all lessons" aria-label="Search all lessons" autofocus></label>
+      <nav id="topics" aria-label="Study topics"></nav>
+    </dialog>
+  </div>
+  <main id="course-screen" class="main course-home" hidden>
+    <header class="course-hero">
+      <div>
+        <div class="eyebrow">AWS SOLUTIONS ARCHITECT ASSOCIATE</div>
+        <h1>What are you studying today?</h1>
+        <p class="course-intro">Follow the course in order, or jump straight to a service or exam topic.</p>
+      </div>
+      <div id="course-jump"></div>
+    </header>
+    <section class="course-library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <h2 id="library-title">Browse topics</h2>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Search S3, DynamoDB, client VPN…" aria-label="Search chapters and lessons"></label>
+      </div>
+      <div id="course-browser">
+        <nav id="course-themes" aria-label="Study themes"></nav>
+        <section id="course-chapters" aria-labelledby="theme-heading"></section>
+      </div>
+      <div id="course-results" aria-live="polite" hidden></div>
+    </section>
+  </main>
+  <main id="practice-screen" class="main activity-screen" hidden></main>
+  <main id="labs-screen" class="main activity-screen" hidden></main>
+  <main id="syllabus-screen" class="syllabus main" hidden>
+    <div class="eyebrow">SAA-C03</div>
+    <h1>Exam syllabus</h1>
+    <p>Explore the exam tasks and find services in the official AWS scope. A lesson link opens the relevant study map.</p>
+    <div id="domains" aria-label="Exam domains"></div>
+    <details class="concepts">
+      <summary>Technologies and concepts</summary>
+      <dl id="concept-notes"></dl>
+    </details>
+    <div class="catalog-heading">
+      <div><h2>In-scope services</h2><p id="catalog-count"></p></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" placeholder="Search services" aria-label="Search in-scope services"></label>
+    </div>
+    <div id="catalog"></div>
+  </main>
+</body>
+</html>
