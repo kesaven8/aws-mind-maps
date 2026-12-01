@@ -1,0 +1,22 @@
+# Local PDF extraction files and Python dependencies
+/.atlas-pdf-temp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local JavaScript dependencies
+node_modules/
+
+# Local environment files and AWS credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+/.aws/
+
+# Local logs and operating system files
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store

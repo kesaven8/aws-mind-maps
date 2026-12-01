@@ -22,6 +22,7 @@
     <a href="#practice">Practice</a>
     <a href="#labs">Labs</a>
     <a href="#syllabus">Exam syllabus</a>
+    <a href="#links">Saved links</a>
   </nav>
   <div class="workspace" id="workspace">
     <main class="main">
@@ -98,6 +99,32 @@
   </main>
   <main id="practice-screen" class="main activity-screen" hidden></main>
   <main id="labs-screen" class="main activity-screen" hidden></main>
+  <main id="links-screen" class="main activity-screen links-screen" hidden>
+    <header class="links-heading">
+      <div><h1>Saved links</h1><p>Keep study resources together in color-coded folders.</p></div>
+      <button class="primary" type="button" data-links-action="add">Add link</button>
+    </header>
+    <div class="links-layout">
+      <aside class="links-folders" aria-labelledby="links-folders-title">
+        <div class="links-folder-heading">
+          <h2 id="links-folders-title">Folders</h2>
+          <button class="secondary" type="button" data-links-action="new-folder">New folder</button>
+        </div>
+        <ul class="links-folder-list"></ul>
+      </aside>
+      <section class="links-collection" aria-labelledby="links-collection-title">
+        <header class="links-collection-heading">
+          <div><h2 id="links-collection-title" tabindex="-1"></h2><p class="links-count"></p></div>
+          <button class="secondary links-edit-folder" type="button" data-links-action="edit-folder" hidden>Edit folder</button>
+        </header>
+        <div class="links-cards"></div>
+      </section>
+    </div>
+    <p class="links-status" role="status"></p>
+    <dialog class="links-dialog" aria-labelledby="links-dialog-title">
+      <form class="links-form"></form>
+    </dialog>
+  </main>
   <main id="syllabus-screen" class="syllabus main" hidden>
     <div class="eyebrow">SAA-C03</div>
     <h1>Exam syllabus</h1>

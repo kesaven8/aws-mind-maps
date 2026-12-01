@@ -7,6 +7,7 @@ import { courseModules, courseLinks, courseTitle, courseSource } from "./course.
 import { themes, topicStartingPoints } from "./course-navigation.js";
 import { mountPractice } from "./practice.js";
 import { mountLabs } from "./labs.js";
+import { mountSavedLinks } from "./saved-links.js";
 import { vpcTraces } from "./vpc-traces.js";
 
 const iconAliases = { serverless: "lambda", s3protect: "s3", s3events: "s3", ddbscale: "dynamodb", streams: "dynamodb", reliability: "sqs" };
@@ -427,11 +428,14 @@ function chooseTopic(id, origin) {
 function renderModuleHeader() {
   const studying = state.view === "lesson";
   if (!studying && topicBrowser.open) topicBrowser.close();
+  const linksDialog = $("#links-screen dialog");
+  if (state.view !== "links" && linksDialog.open) linksDialog.close();
   $("#workspace").hidden = !studying;
   $("#syllabus-screen").hidden = state.view !== "syllabus";
   $("#course-screen").hidden = state.view !== "course";
   $("#practice-screen").hidden = state.view !== "practice";
   $("#labs-screen").hidden = state.view !== "labs";
+  $("#links-screen").hidden = state.view !== "links";
   $("#progress").hidden = !studying;
   $("#progress-detail").hidden = true;
   $("#progress").setAttribute("aria-expanded", "false");
@@ -440,7 +444,7 @@ function renderModuleHeader() {
     if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  const viewTitle = { course: courseTitle, syllabus: "Exam syllabus", practice: "Exam practice", labs: "Troubleshooting labs" };
+  const viewTitle = { course: courseTitle, syllabus: "Exam syllabus", practice: "Exam practice", labs: "Troubleshooting labs", links: "Saved links" };
   document.title = "Cloud Atlas · " + (studying ? module.title : viewTitle[state.view]);
   $("#chapter").value = module.root;
   $("#module-category").textContent = module.category;
@@ -548,7 +552,12 @@ function showCourse() {
 
 function readRoute(origin) {
   const hash = location.hash.slice(1);
-  if (hash === "practice" || ["labs","lab-vpc","lab-s3","lab-sqs"].includes(hash)) {
+  if (hash === "links") {
+    state.view = "links";
+    renderModuleHeader();
+    showSavedLinks();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else if (hash === "practice" || ["labs","lab-vpc","lab-s3","lab-sqs"].includes(hash)) {
     state.view = hash === "practice" ? "practice" : "labs";
     renderModuleHeader();
     if (state.view === "practice") showPractice();
@@ -732,4 +741,5 @@ new ResizeObserver(() => {
 
 const showPractice = mountPractice($("#practice-screen"), escapeText);
 const showLab = mountLabs($("#labs-screen"), escapeText);
+const showSavedLinks = mountSavedLinks($("#links-screen"), escapeText);
 readRoute("init");
