@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!index.html
+!styles.css
+!*.js
+!assets/
+!assets/**
