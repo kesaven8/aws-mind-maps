@@ -1,6 +1,6 @@
 # Cloud Atlas
 
-Cloud Atlas is a browser-based study map for the AWS Certified Solutions Architect – Associate (SAA-C03) exam. It offers guided VPC networking and Serverless modules and a searchable syllabus with the four exam domains and AWS’s listed in-scope services. The syllabus includes short study notes and opens a full lesson where one is available.
+Cloud Atlas is my personal mind map for studying for and passing the AWS Certified Solutions Architect – Associate (SAA-C03) exam. It runs in the browser and offers guided VPC networking and Serverless modules and a searchable syllabus with the four exam domains and AWS’s listed in-scope services. The syllabus includes short study notes and opens a full lesson where one is available.
 
 The course map adds 30 chapters with 115 original, exam-focused lessons cross-referenced to pages 1–879 of the supplied v49 course deck. Lesson pages cite the ranges for review and link to AWS documentation. The slide deck and its images are kept outside the site.
 
