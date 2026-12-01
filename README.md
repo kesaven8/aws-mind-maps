@@ -8,6 +8,14 @@ Search the Course Map for KMS rotation, Object Lock, cross-account S3, Active Di
 
 Exam practice offers 20-question mixed diagnostics, an optional 40-minute timer, explanation of each answer choice, and a review queue by exam task. First-attempt history and active sessions are saved in the browser. The VPC, S3, and SQS troubleshooting labs simulate configuration changes locally.
 
+## Website preview
+
+![Serverless study map showing how AWS Lambda, API Gateway, S3, SQS, and other services fit into a managed application](docs/screenshots/serverless.png)
+
+| Course map | VPC networking | Exam practice |
+| --- | --- | --- |
+| [![Course map with guided study, topic categories, and lesson search](docs/screenshots/course-map.png)](docs/screenshots/course-map.png) | [![VPC walkthrough tracing an HTTPS request through a public load balancer to a private app and database](docs/screenshots/vpc-networking.png)](docs/screenshots/vpc-networking.png) | [![Exam practice dashboard with a mixed diagnostic, review queue, and performance by domain](docs/screenshots/exam-practice.png)](docs/screenshots/exam-practice.png) |
+
 ## Run locally
 
 ### Docker Compose
